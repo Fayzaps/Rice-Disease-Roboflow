@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rice Disease AI — Detection &amp; Treatment</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__brand">
+        <span class="header__icon">🌾</span>
+        <div>
+          <h1 class="header__title">Rice Disease AI</h1>
+          <p class="header__subtitle">Powered by Roboflow Vision Transformer</p>
+        </div>
+      </div>
+      <nav class="header__nav">
+        <a href="#upload-section" class="btn btn--ghost btn--sm">Detect</a>
+        <a href="#about-section" class="btn btn--ghost btn--sm">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+
+      <!-- ── Hero ─────────────────────────────────────────────────────── -->
+      <section class="hero">
+        <h2 class="hero__title">Detect Rice Diseases Instantly</h2>
+        <p class="hero__desc">
+          Upload a photo of your rice plant and our AI will identify diseases,
+          assess severity, and provide actionable treatment recommendations.
+        </p>
+        <div class="hero__badges">
+          <span class="badge badge--green">✓ Bacterial Leaf Blight</span>
+          <span class="badge badge--orange">✓ Rice Blast</span>
+          <span class="badge badge--brown">✓ Brown Spot</span>
+          <span class="badge badge--purple">✓ Sheath Blight</span>
+          <span class="badge badge--red">✓ Tungro</span>
+          <span class="badge badge--teal">✓ Healthy</span>
+        </div>
+      </section>
+
+      <!-- ── Upload Section ────────────────────────────────────────────── -->
+      <section id="upload-section" class="card upload-card">
+        <h2 class="card__title">Upload Rice Plant Image</h2>
+
+        <!-- Drop zone -->
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Upload image"
+        >
+          <div class="drop-zone__content" id="drop-zone-content">
+            <div class="drop-zone__icon">📷</div>
+            <p class="drop-zone__text">Drag &amp; drop an image here</p>
+            <p class="drop-zone__hint">or click to browse</p>
+            <p class="drop-zone__formats">PNG, JPG, JPEG, WEBP, BMP · Max 16 MB</p>
+          </div>
+          <img id="preview-img" class="drop-zone__preview hidden" alt="Preview" />
+        </div>
+
+        <input
+          type="file"
+          id="file-input"
+          accept=".png,.jpg,.jpeg,.webp,.bmp"
+          class="hidden"
+          aria-hidden="true"
+        />
+
+        <!-- URL input -->
+        <div class="url-input-row">
+          <span class="url-input-row__label">Or paste image URL:</span>
+          <input
+            type="url"
+            id="url-input"
+            class="input"
+            placeholder="https://example.com/rice-leaf.jpg"
+          />
+        </div>
+
+        <!-- Actions -->
+        <div class="upload-actions">
+          <button id="clear-btn" class="btn btn--ghost" disabled>Clear</button>
+          <button id="detect-btn" class="btn btn--primary" disabled>
+            <span id="detect-btn-text">Analyse Image</span>
+            <span id="detect-spinner" class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- API key notice -->
+        <p id="api-key-notice" class="notice notice--warning hidden">
+          ⚠️ Roboflow API key is not configured. Set the
+          <code>ROBOFLOW_API_KEY</code> environment variable to enable detection.
+        </p>
+      </section>
+
+      <!-- ── Results Section ───────────────────────────────────────────── -->
+      <section id="results-section" class="hidden">
+
+        <!-- Status banner -->
+        <div id="status-banner" class="status-banner"></div>
+
+        <!-- Detection cards -->
+        <div id="detections-container"></div>
+
+        <!-- No detection message -->
+        <div id="no-detection-msg" class="card card--muted hidden">
+          <p class="no-detection__icon">🔍</p>
+          <h3>No Disease Detected</h3>
+          <p>
+            The model could not identify a disease in this image. Please ensure
+            the image clearly shows rice plant leaves, sheaths, or panicles.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ── About Section ─────────────────────────────────────────────── -->
+      <section id="about-section" class="about-section">
+        <h2 class="section-title">About This Tool</h2>
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-card__icon">🤖</div>
+            <h3>AI-Powered Detection</h3>
+            <p>
+              Uses Roboflow's Vision Transformer model trained on thousands of
+              annotated rice disease images for accurate, real-time detection.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-card__icon">💊</div>
+            <h3>Treatment Recommendations</h3>
+            <p>
+              Our Decision Support System provides chemical, biological, and
+              cultural treatment options tailored to disease severity.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-card__icon">📊</div>
+            <h3>Severity Assessment</h3>
+            <p>
+              Each detection includes a severity rating (mild, moderate, severe)
+              with confidence scores to guide management decisions.
+            </p>
+          </div>
+          <div class="about-card">
+            <div class="about-card__icon">🌍</div>
+            <h3>5 Major Diseases</h3>
+            <p>
+              Covers Bacterial Leaf Blight, Rice Blast, Brown Spot, Sheath
+              Blight, and Tungro — the most economically important rice diseases.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.container -->
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>🌾 Rice Disease AI &mdash; Built with Flask &amp; Roboflow</p>
+      <p class="footer__links">
+        <a href="/api/health" target="_blank" rel="noopener">API Health</a>
+        &middot;
+        <a href="/api/model-info" target="_blank" rel="noopener">Model Info</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
